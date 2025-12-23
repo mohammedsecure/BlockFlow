@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Flow - نظام إدارة معمل البلوك</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2D5016">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Block Flow">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/control-panel.css">
+    <link rel="stylesheet" href="css/end-day.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/components.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-icon"></div>
+            <h2>Block Flow</h2>
+            <p>جاري تحميل النظام...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="app-container" class="app-container hidden">
+        <!-- Navigation -->
+        <nav id="main-nav" class="main-nav">
+            <div class="nav-brand">
+                <h1>Block Flow</h1>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-page="control-panel" id="tab-control-panel">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-text">لوحة التحكم</span>
+                </button>
+                <button class="nav-tab" data-page="end-day" id="tab-end-day">
+                    <span class="tab-icon">📝</span>
+                    <span class="tab-text">إغلاق اليوم</span>
+                </button>
+                <button class="nav-tab" data-page="settings" id="tab-settings">
+                    <span class="tab-icon">⚙️</span>
+                    <span class="tab-text">الإعدادات</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Control Panel Page -->
+            <section id="control-panel-page" class="page active">
+                <div class="page-header">
+                    <h2>لوحة التحكم</h2>
+                    <div class="date-display" id="control-date-display">
+                        <span class="day-name" id="day-name"></span>
+                        <span class="date" id="current-date"></span>
+                    </div>
+                </div>
+
+                <!-- Materials Section -->
+                <div class="section materials-section">
+                    <h3 class="section-title">📦 المواد المتاحة</h3>
+                    <div class="cards-grid">
+                        <div class="info-card cement-card">
+                            <div class="card-icon">🧱</div>
+                            <div class="card-content">
+                                <h4>أكياس الأسمنت</h4>
+                                <div class="card-value" id="cement-bags-count">0</div>
+                                <div class="card-label">كيس متاح</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card quarry-card">
+                            <div class="card-icon">🏔️</div>
+                            <div class="card-content">
+                                <h4>آخر شراء رمل</h4>
+                                <div class="card-value" id="last-quarry-date">-</div>
+                                <div class="card-label">يوم منذ آخر شراء</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card stone-card">
+                            <div class="card-icon">🪨</div>
+                            <div class="card-content">
+                                <h4>آخر شراء أحجار</h4>
+                                <div class="card-value" id="last-stone-date">-</div>
+                                <div class="card-label">يوم منذ آخر شراء</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generator Section -->
+                <div class="section generator-section">
+                    <h3 class="section-title">⚡ المولدة الكهربائية</h3>
+                    <div class="genset-cards">
+                        <div class="genset-card">
+                            <div class="card-header">
+                                <span class="card-icon">⛽</span>
+                                <h4>منذ آخر تعبئة مازوت</h4>
+                            </div>
+                            <div class="genset-hours" id="genset-diesel-hours">0</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="diesel-progress"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="genset-card">
+                            <div class="card-header">
+                                <span class="card-icon">🛢️</span>
+                                <h4>منذ آخر تبديل زيت</h4>
+                            </div>
+                            <div class="genset-hours oil-hours" id="genset-oil-hours">0</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill oil-progress" id="oil-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- End Day Page -->
+            <section id="end-day-page" class="page">
+                <div class="page-header">
+                    <h2>إغلاق اليوم</h2>
+                    <div class="date-selector">
+                        <button class="date-nav" id="prev-date">‹</button>
+                        <div class="current-date-display" id="selected-date-display">
+                            <span id="selected-day-name"></span>
+                            <span id="selected-date"></span>
+                        </div>
+                        <button class="date-nav" id="next-date">›</button>
+                        <button class="edit-btn" id="edit-day-btn" style="display: none;">تعديل</button>
+                    </div>
+                </div>
+
+                <!-- Materials Inputs -->
+                <div class="input-section">
+                    <h3 class="section-title">🚚 المدخلات اليومية</h3>
+                    <div class="inputs-grid">
+                        <div class="input-group">
+                            <label>عدد شاحنات الرمل المشتراة</label>
+                            <input type="number" id="quarry-trucks" min="0" step="1" placeholder="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>عدد شاحنات الأحجار المشتراة</label>
+                            <input type="number" id="stone-trucks" min="0" step="1" placeholder="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>أكياس الأسمنت المستخدمة اليوم</label>
+                            <input type="number" id="cement-used" min="0" step="1" placeholder="0">
+                        </div>
+                        
+                        <div class="input-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cement-bought-check">
+                                <span class="checkmark"></span>
+                                تم شراء أكياس أسمنت
+                            </label>
+                            <input type="number" id="cement-bought" min="0" step="1" placeholder="0" disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generator Inputs -->
+                <div class="input-section">
+                    <h3 class="section-title">⚙️ المولدة الكهربائية</h3>
+                    <div class="inputs-grid">
+                        <div class="input-group">
+                            <label>ساعات تشغيل المولدة اليوم</label>
+                            <input type="number" id="genset-hours" min="0" step="0.1" placeholder="0">
+                        </div>
+                        
+                        <div class="input-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="diesel-refill-check">
+                                <span class="checkmark"></span>
+                                تم تعبئة مازوت جديد
+                            </label>
+                            <input type="number" id="diesel-liters" min="0" step="1" placeholder="عدد الليترات" disabled>
+                            <input type="number" id="genset-hours-after-refill" min="0" step="0.1" placeholder="ساعات بعد التعبئة" disabled>
+                        </div>
+                        
+                        <div class="input-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="oil-change-check">
+                                <span class="checkmark"></span>
+                                تم تبديل زيت المولدة
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blocks Calculation -->
+                <div class="input-section">
+                    <h3 class="section-title">🏗️ إنتاج البلوكات</h3>
+                    <div class="block-calculator">
+                        <div class="block-controls">
+                            <div class="control-group">
+                                <label>نوع البلوك</label>
+                                <select id="block-size">
+                                    <option value="4">4 بوصة</option>
+                                    <option value="6">6 بوصة</option>
+                                    <option value="8">8 بوصة</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>عدد الطبالي</label>
+                                <input type="number" id="pallet-count" min="1" step="1" placeholder="1">
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>حالة البلوك</label>
+                                <select id="block-quality">
+                                    <option value="good">جيد</option>
+                                    <option value="bad">رديء</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="calculator-display">
+                            <div class="calc-screen">
+                                <div class="calc-result">
+                                    <span>الإجمالي: </span>
+                                    <span id="total-blocks">0</span>
+                                </div>
+                                <div class="calc-input-area">
+                                    <input type="number" id="calc-input" placeholder="0">
+                                    <button class="calc-btn" id="add-to-sum">+</button>
+                                </div>
+                                <div class="calc-sum">
+                                    <span>المجموع: </span>
+                                    <span id="current-sum">0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="calc-actions">
+                                <button class="calc-action-btn" id="end-sum-btn">إنهاء الجمع</button>
+                                <button class="calc-action-btn secondary" id="undo-sum-btn">تراجع</button>
+                                <button class="calc-action-btn danger" id="restart-sum-btn">إعادة</button>
+                            </div>
+                            
+                            <div class="final-result" id="final-result" style="display: none;">
+                                <h4>النتيجة النهائية</h4>
+                                <div class="result-details">
+                                    <div class="result-item">
+                                        <span>إجمالي البلوكات:</span>
+                                        <span id="result-total">0</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span id="result-good-label">الجيد:</span>
+                                        <span id="result-good">0</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span id="result-bad-label">الرديء:</span>
+                                        <span id="result-bad">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End Day Button -->
+                <div class="end-day-actions">
+                    <button class="end-day-btn" id="end-day-btn">إغلاق اليوم</button>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page">
+                <div class="page-header">
+                    <h2>الإعدادات</h2>
+                </div>
+
+                <!-- Export Section -->
+                <div class="section export-section">
+                    <h3 class="section-title">📤 تصدير البيانات</h3>
+                    <div class="export-options">
+                        <button class="export-btn" id="export-today">
+                            <span class="btn-icon">📄</span>
+                            تصدير هذا اليوم
+                        </button>
+                        <button class="export-btn" id="export-week">
+                            <span class="btn-icon">📅</span>
+                            تصدير هذا الأسبوع
+                        </button>
+                        <button class="export-btn" id="export-month">
+                            <span class="btn-icon">🗓️</span>
+                            تصدير هذا الشهر
+                        </button>
+                        <button class="export-btn" id="export-custom">
+                            <span class="btn-icon">⚙️</span>
+                            تصدير مخصص
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Import Section -->
+                <div class="section import-section">
+                    <h3 class="section-title">📥 استيراد البيانات</h3>
+                    <div class="import-area">
+                        <input type="file" id="import-file" accept=".json,.csv" multiple style="display: none;">
+                        <button class="import-btn" id="import-btn">
+                            <span class="btn-icon">📁</span>
+                            اختيار ملفات للاستيراد
+                        </button>
+                        <div class="import-info">
+                            <p>يمكنك استيراد عدة ملفات دفعة واحدة</p>
+                            <p>الملفات المدعومة: JSON, CSV</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print Section -->
+                <div class="section print-section">
+                    <h3 class="section-title">🖨️ طباعة التقارير</h3>
+                    <div class="print-options">
+                        <div class="input-group">
+                            <label>اختر الشهر للطباعة</label>
+                            <input type="month" id="print-month" />
+                        </div>
+                        <button class="print-btn" id="print-btn">
+                            <span class="btn-icon">🖨️</span>
+                            عرض جدول الطباعة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auto Export Settings -->
+                <div class="section auto-export-section">
+                    <h3 class="section-title">⚙️ الإعدادات التلقائية</h3>
+                    <div class="settings-options">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="auto-export-weekly" checked>
+                            <span class="toggle-slider"></span>
+                            التصدير الأسبوعي التلقائي
+                        </label>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="auto-save-hourly" checked>
+                            <span class="toggle-slider"></span>
+                            الحفظ التلقائي كل ساعة
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Backup Info -->
+                <div class="section backup-section">
+                    <h3 class="section-title">💾 معلومات النسخ الاحتياطي</h3>
+                    <div class="backup-info">
+                        <div class="info-item">
+                            <span>آخر تصدير:</span>
+                            <span id="last-export">لم يتم التصدير بعد</span>
+                        </div>
+                        <div class="info-item">
+                            <span>عدد السجلات:</span>
+                            <span id="records-count">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span>حجم البيانات:</span>
+                            <span id="data-size">0 KB</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Date Picker Modal -->
+        <div id="date-picker-modal" class="modal">
+            <div class="modal-header">
+                <h3>اختر التاريخ</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="date" id="modal-date-input">
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" id="confirm-date">تأكيد</button>
+                <button class="modal-btn secondary" id="cancel-date">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmation-modal" class="modal">
+            <div class="modal-header">
+                <h3 id="confirmation-title">تأكيد العملية</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmation-message">هل أنت متأكد من هذا الإجراء؟</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" id="confirm-action">تأكيد</button>
+                <button class="modal-btn secondary" id="cancel-action">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- End Day Summary Modal -->
+        <div id="end-day-summary-modal" class="modal">
+            <div class="modal-header">
+                <h3>ملخص إغلاق اليوم</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="summary-content">
+                <!-- Content will be filled dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" id="confirm-end-day">حفظ وإغلاق</button>
+                <button class="modal-btn secondary" id="cancel-end-day">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- Conflict Resolution Modal -->
+        <div id="conflict-modal" class="modal">
+            <div class="modal-header">
+                <h3>تضارب في البيانات</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>يوجد تضارب في البيانات للتاريخ: <span id="conflict-date"></span></p>
+                <div class="conflict-comparison">
+                    <div class="conflict-side">
+                        <h4>البيانات المحفوظة محلياً</h4>
+                        <div id="local-data"></div>
+                    </div>
+                    <div class="conflict-side">
+                        <h4>البيانات المستوردة</h4>
+                        <div id="imported-data"></div>
+                    </div>
+                </div>
+                <div class="conflict-actions">
+                    <button class="modal-btn" id="keep-local">الاحتفاظ بالمحلي</button>
+                    <button class="modal-btn primary" id="keep-imported">استخدام المستورد</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Export Modal -->
+        <div id="custom-export-modal" class="modal">
+            <div class="modal-header">
+                <h3>تصدير مخصص</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>من تاريخ</label>
+                    <input type="date" id="export-start-date">
+                </div>
+                <div class="input-group">
+                    <label>إلى تاريخ</label>
+                    <input type="date" id="export-end-date">
+                </div>
+                <div class="input-group">
+                    <label>صيغة الملف</label>
+                    <select id="export-format">
+                        <option value="json">JSON</option>
+                        <option value="csv">CSV</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn primary" id="confirm-export">تصدير</button>
+                <button class="modal-btn secondary" id="cancel-export">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/date-utils.js"></script>
+    <script src="js/export-import.js"></script>
+    <script src="js/print.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/control-panel.js"></script>
+    <script src="js/end-day.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ============================================
+   Settings Page Styles
+   ============================================ */
+
+/* Export Section */
+.export-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.export-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.export-btn {
+    background: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-align: center;
+    min-height: 120px;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.export-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.export-btn .btn-icon {
+    font-size: var(--font-size-2xl);
+    color: var(--primary-color);
+}
+
+.export-btn span:last-child {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+}
+
+/* Import Section */
+.import-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.import-area {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    border: 3px dashed var(--border-color);
+    border-radius: var(--radius-xl);
+    background: var(--background-color);
+    transition: all var(--transition-fast);
+}
+
+.import-area:hover {
+    border-color: var(--primary-color);
+    background: rgba(45, 80, 22, 0.02);
+}
+
+.import-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.import-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.import-info {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.import-info p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* Print Section */
+.print-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.print-options {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.print-options .input-group {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.print-btn {
+    background: var(--secondary-color);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 48px;
+    box-shadow: var(--shadow-sm);
+}
+
+.print-btn:hover {
+    background: #7A3F11;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Auto Export Settings */
+.auto-export-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.settings-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    cursor: pointer;
+    user-select: none;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+    font-weight: 500;
+}
+
+.toggle-label:hover {
+    background-color: rgba(45, 80, 22, 0.05);
+}
+
+.toggle-label input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-slider {
+    width: 50px;
+    height: 24px;
+    background: var(--border-color);
+    border-radius: 12px;
+    position: relative;
+    transition: background-color var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.toggle-slider::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform var(--transition-fast);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.toggle-label input[type="checkbox"]:checked + .toggle-slider {
+    background: var(--primary-color);
+}
+
+.toggle-label input[type="checkbox"]:checked + .toggle-slider::after {
+    transform: translateX(-26px);
+}
+
+/* Backup Info */
+.backup-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.backup-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--background-color);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.info-item span:first-child {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.info-item span:last-child {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Custom Export Modal */
+#custom-export-modal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+#custom-export-modal .input-group {
+    margin-bottom: 0;
+}
+
+/* Conflict Resolution Modal */
+.conflict-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.conflict-side {
+    background: var(--background-color);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.conflict-side h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+    font-size: var(--font-size-base);
+}
+
+.conflict-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+}
+
+.conflict-item:last-child {
+    border-bottom: none;
+}
+
+.conflict-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.conflict-actions .modal-btn {
+    flex: 1;
+}
+
+/* Print Preview Modal */
+.print-preview-modal {
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: hidden;
+}
+
+.print-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 0;
+}
+
+.print-preview-header h3 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.print-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.print-preview-content {
+    max-height: calc(95vh - 120px);
+    overflow-y: auto;
+    padding: var(--spacing-xl);
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .export-options {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .export-btn {
+        min-height: 100px;
+        padding: var(--spacing-md);
+    }
+    
+    .print-options {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .print-options .input-group {
+        min-width: auto;
+    }
+    
+    .backup-info {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .conflict-comparison {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .conflict-actions {
+        flex-direction: column;
+    }
+    
+    .print-actions {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .print-preview-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+}
+
+/* Loading States */
+.export-btn.loading,
+.import-btn.loading,
+.print-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.export-btn.loading::after,
+.import-btn.loading::after,
+.print-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
